@@ -192,5 +192,5 @@ This tool is intended strictly for educational purposes and authorized security 
 
 ```
 
----
+
 
