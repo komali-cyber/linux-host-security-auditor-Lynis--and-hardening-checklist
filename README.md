@@ -186,11 +186,11 @@ Tests Executed  : 274
 ====================================================
 ```
 
-[*] Saved to: security_report_2026-12-12_22-30.txt
+## Disclaimer
+
+This tool is intended strictly for educational purposes and authorized security auditing of systems only.
+
 ```
 
 ---
 
-## Disclaimer
-
-This tool is intended strictly for educational purposes and authorized security auditing of systems only.
