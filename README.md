@@ -119,48 +119,72 @@ cat security_report_YYYY-MM-DD_HH-MM.txt
 
 ---
 
-## Sample Output (Anonymized)
+## Sample Output (Actual Report from Kali Linux)
 
+### 1. Fast Mode Output (`sudo ./security_checklist.sh --fast`)
 ```text
-[*] Running Lynis deep system audit (~25 seconds)...
 ====================================================
       LINUX HOST SECURITY AUDITOR & CHECKLIST       
 ====================================================
-Host: kali-linux | Mode: FULL | Date: Sat Dec 12 22:30:10 IST 2026
+Host: kali | Mode: FAST | Date: Saturday 12 December 2026 05:59:44 PM IST
 
 --- 1. ESSENTIAL SYSTEM CHECKS (10 CRITICAL AREAS) ---
-[FAIL] UFW Firewall is active
-[PASS] IP Forwarding is disabled
+[PASS] UFW Firewall is active
+[FAIL] IPv4 Forwarding is disabled
 [PASS] SYN Flood protection enabled
-[PASS] SSH Root login is disabled
+[FAIL] SSH Root login is disabled
 [FAIL] SSH Password auth is disabled
 [PASS] No accounts have empty passwords
 [PASS] No non-root accounts have UID 0
 [PASS] /etc/shadow permissions are secure
 [PASS] /etc/passwd permissions are secure (644)
-[FAIL] Automatic security updates installed
+[PASS] Automatic security updates installed
+
+Summary: 7 Passed | 3 Failed
+====================================================
+```
+
+### 2. Full Mode Output (`sudo ./security_checklist.sh`)
+```text
+====================================================
+      LINUX HOST SECURITY AUDITOR & CHECKLIST       
+====================================================
+Host: kali | Mode: FULL | Date: Saturday 12 December 2026 06:02:31 PM IST
+
+--- 1. ESSENTIAL SYSTEM CHECKS (10 CRITICAL AREAS) ---
+[PASS] UFW Firewall is active
+[FAIL] IPv4 Forwarding is disabled
+[PASS] SYN Flood protection enabled
+[FAIL] SSH Root login is disabled
+[FAIL] SSH Password auth is disabled
+[PASS] No accounts have empty passwords
+[PASS] No non-root accounts have UID 0
+[PASS] /etc/shadow permissions are secure
+[PASS] /etc/passwd permissions are secure (644)
+[PASS] Automatic security updates installed
 
 Summary: 7 Passed | 3 Failed
 
 --- 2. LYNIS DEEP AUDIT RESULTS ---
-Hardening Score : 64 / 100
-Tests Executed  : 248
+Hardening Score : 68 / 100
+Tests Executed  : 274
 
 [!] High-Priority Warnings:
-  - [FIRE-4512] iptables module(s) loaded, but no rules active
+  - [NETW-2705] Couldn't find 2 responsive nameservers
 
 [+] Top 10 Hardening Suggestions:
-  - [BOOT-5122] Set a password on GRUB boot loader to prevent altering boot options
-  - [KRNL-6000] One or more sysctl values differ from the scan profile and could be tweaked
-  - [AUTH-9286] Configure minimum password age in /etc/login.defs
-  - [AUTH-9286] Configure maximum password age in /etc/login.defs
-  - [AUTH-9328] Default umask in /etc/login.defs could be more strict like 027
-  - [FILE-6310] To decrease the impact of a full /home file system, place /home on a separate partition
-  - [FILE-6310] To decrease the impact of a full /tmp file system, place /tmp on a separate partition
-  - [STRG-1840] Disable drivers like USB storage when not used, to prevent unauthorized storage or data theft
-  - [PKGS-7392] Install debsums utility for the verification of packages with known good database
-  - [SSH-7408] Consider hardening SSH configuration
+  - [DEB-0280] Install libpam-tmpdir to set $TMP and $TMPDIR for PAM sessions
+  - [DEB-0810] Install apt-listbugs to display a list of critical bugs prior to each APT installation.
+  - [DEB-0811] Install apt-listchanges to display any significant changes prior to any upgrade via APT.
+  - [DEB-0831] Install needrestart, alternatively to debian-goodies, so that you can run needrestart after upgrades to determine which daemons are using old versions of libraries and need restarting.
+  - [DEB-0880] Copy /etc/fail2ban/jail.conf to jail.local to prevent it being changed by updates.
+  - [BOOT-5122] Set a password on GRUB boot loader to prevent altering boot configuration (e.g. boot in single user mode without password)
+  - [BOOT-5180] Determine runlevel and services at startup
+  - [BOOT-5264] Consider hardening system services
+  - [AUTH-9230] Configure password hashing rounds in /etc/login.defs
+  - [AUTH-9262] Install a PAM module for password strength testing like pam_cracklib or pam_passwdqc or libpam-passwdqc
 ====================================================
+```
 
 [*] Saved to: security_report_2026-12-12_22-30.txt
 ```
