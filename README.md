@@ -188,6 +188,7 @@ Tests Executed  : 274
 
 ## Disclaimer
 
+```
 This tool is intended strictly for educational purposes and authorized security auditing of systems only.
 
 ```
